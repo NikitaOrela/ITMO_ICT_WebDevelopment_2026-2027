@@ -126,7 +126,7 @@ class MyHTTPServer:
                 try:
                     connection, _ = server_socket.accept()
                     self.serve_client(connection)
-                except Exception as error:
+                except OSError as error:
                     print(f"Ошибка при обработке запроса: {error}")
         finally:
             server_socket.close()
@@ -198,7 +198,10 @@ class MyHTTPServer:
             length = -1
         if not 0 <= length <= MAX_BODY:
             raise bad_request("Неверный заголовок Content-Length")
-        return reader.read(length)
+        body = reader.read(length)
+        if len(body) != length:
+            raise bad_request("Тело запроса получено не полностью")
+        return body
 
     def handle_request(self, request):
         if request.path != "/":

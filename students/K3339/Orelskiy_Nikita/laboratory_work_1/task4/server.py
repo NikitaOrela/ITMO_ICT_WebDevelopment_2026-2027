@@ -1,12 +1,14 @@
 import socket
 import threading
 import time
+from queue import Full, Queue
 
 HOST = "localhost"
 PORT = 8084
 ENCODING = "utf-8"
 MAX_NAME_LENGTH = 20
 MAX_LINE_LENGTH = 4096
+MAX_MESSAGES = 100
 JOIN_TIMEOUT = 2
 EXIT_COMMAND = "/exit"
 
@@ -28,16 +30,37 @@ def read_line(reader):
     return line
 
 
+def disconnect(connection):
+    try:
+        connection.shutdown(socket.SHUT_RDWR)
+    except OSError:
+        pass
+
+
+def send_messages(connection, outbox):
+    try:
+        while True:
+            text = outbox.get()
+            if text is None:
+                return
+            send_line(connection, text)
+    except OSError:
+        disconnect(connection)
+
+
 def broadcast(text, sender=None):
+    slow_clients = []
     with clients_lock:
-        print(text)
-        for connection in clients:
+        for connection, outbox in clients.values():
             if connection is sender:
                 continue
             try:
-                send_line(connection, text)
-            except OSError:
-                pass
+                outbox.put_nowait(text)
+            except Full:
+                slow_clients.append(connection)
+    print(text)
+    for connection in slow_clients:
+        disconnect(connection)
 
 
 def check_name(name):
@@ -50,7 +73,7 @@ def check_name(name):
     return None
 
 
-def register(connection, reader, address):
+def register(connection, reader, outbox):
     while True:
         line = read_line(reader)
         if not line:
@@ -59,15 +82,14 @@ def register(connection, reader, address):
         problem = check_name(name)
         if problem is None:
             with clients_lock:
-                if name not in clients.values():
-                    others = ", ".join(clients.values())
-                    send_line(connection, "OK")
+                if name not in clients:
+                    others = ", ".join(clients)
+                    outbox.put_nowait("OK")
                     if others:
-                        send_line(connection, f"* Сейчас в чате: {others}")
+                        outbox.put_nowait(f"* Сейчас в чате: {others}")
                     else:
-                        send_line(connection, "* Кроме вас в чате пока никого нет")
-                    clients[connection] = name
-                    print(f"Пользователь {name} подключился с адреса {address}")
+                        outbox.put_nowait("* Кроме вас в чате пока никого нет")
+                    clients[name] = (connection, outbox)
                     return name
             problem = "Это имя уже занято"
         send_line(connection, problem)
@@ -76,11 +98,18 @@ def register(connection, reader, address):
 def handle_client(connection, client_address):
     address = f"{client_address[0]}:{client_address[1]}"
     reader = connection.makefile("r", encoding=ENCODING, errors="replace", newline="\n")
+    outbox = Queue(MAX_MESSAGES)
+    name = None
     with connection, reader:
         try:
-            name = register(connection, reader, address)
+            name = register(connection, reader, outbox)
             if name is None:
                 return
+            print(f"Пользователь {name} подключился с адреса {address}")
+            writer = threading.Thread(
+                target=send_messages, args=(connection, outbox), daemon=True
+            )
+            writer.start()
             broadcast(f"* Пользователь {name} вошёл в чат", sender=connection)
             while not stopping.is_set():
                 line = read_line(reader)
@@ -94,10 +123,16 @@ def handle_client(connection, client_address):
         except OSError:
             pass
         finally:
-            with clients_lock:
-                left_name = clients.pop(connection, None)
-            if left_name is not None and not stopping.is_set():
-                broadcast(f"* Пользователь {left_name} вышел из чата")
+            if name is not None:
+                with clients_lock:
+                    del clients[name]
+                disconnect(connection)
+                try:
+                    outbox.put_nowait(None)
+                except Full:
+                    pass
+                if not stopping.is_set():
+                    broadcast(f"* Пользователь {name} вышел из чата")
             with connections_lock:
                 connections.discard(connection)
 
@@ -106,10 +141,7 @@ def close_all_connections():
     with connections_lock:
         open_connections = list(connections)
     for connection in open_connections:
-        try:
-            connection.shutdown(socket.SHUT_RDWR)
-        except OSError:
-            pass
+        disconnect(connection)
 
 
 def wait_for_threads():

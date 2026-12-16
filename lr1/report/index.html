@@ -1133,9 +1133,9 @@
 <h1 id="1">Лабораторная работа 1. Работа с сокетами</h1>
 <p>Выполнил Орельский Никита Сергеевич, группа K3339.</p>
 <h2 id="_1">Цель работы</h2>
-<p>Понять, как программы обмениваются данными через сокеты, и научиться строить клиент-серверное взаимодействие по протоколам UDP, TCP и HTTP.</p>
+<p>Разобраться, как клиент и сервер передают данные через сокеты по UDP и TCP. Реализовать обмен сообщениями, чат и два сервера HTTP.</p>
 <h2 id="_2">Общие сведения</h2>
-<p>Все программы написаны на Python 3 и используют только стандартную библиотеку. Работа проверена на Python 3.12 в macOS. Код лежит в папке <code>students/K3339/Orelskiy_Nikita/laboratory_work_1</code>, у каждого задания своя подпапка. Серверы слушают адрес <code>localhost</code>, каждому заданию отведён отдельный порт.</p>
+<p>Я написал программы на Python 3 и проверил их на Python 3.12.7 в macOS. Все модули входят в стандартную библиотеку. Исходные файлы находятся в папке <code>students/K3339/Orelskiy_Nikita/laboratory_work_1</code>. Каждый сервер слушает свой порт на <code>localhost</code>.</p>
 <table>
 <thead>
 <tr>
@@ -1178,13 +1178,13 @@
 </tr>
 </tbody>
 </table>
-<p>Сервер каждого задания запускается в одном окне терминала, клиент в другом. Сервер работает до нажатия Ctrl+C. Снимки экрана в отчёте открываются в полном размере по щелчку.</p>
+<p>Сначала я запускаю сервер, затем открываю для клиента другое окно терминала. Для остановки сервера нажимаю Ctrl+C. Снимки экрана в отчете открываются в полном размере по щелчку.</p>
 <h2 id="1-udp">Задание 1. Обмен сообщениями по UDP</h2>
 <h3 id="_3">Условие</h3>
 <p>Клиент отправляет серверу сообщение «Hello, server», и оно должно отобразиться на стороне сервера. В ответ сервер отправляет клиенту сообщение «Hello, client», которое должно отобразиться у клиента. Нужно использовать библиотеку <code>socket</code> и протокол UDP.</p>
 <h3 id="_4">Протокол обмена</h3>
-<p>UDP работает без установления соединения, поэтому весь обмен состоит из двух датаграмм. Клиент создаёт сокет типа <code>SOCK_DGRAM</code> и вызовом <code>sendto</code> отправляет на адрес <code>localhost:8081</code> строку <code>Hello, server</code> в кодировке UTF-8. Сервер привязан к этому порту и ждёт датаграмму в вызове <code>recvfrom</code>. Вместе с данными <code>recvfrom</code> возвращает адрес отправителя. Сервер печатает полученное сообщение и отправляет по этому адресу ответ <code>Hello, client</code>.</p>
-<p>UDP не гарантирует доставку, и ответ может не прийти. Клиент ждёт его не дольше трёх секунд. Если ответа нет, клиент печатает «Сервер не отвечает» и завершает работу.</p>
+<p>Клиент создает сокет типа <code>SOCK_DGRAM</code> и отправляет сообщение <code>Hello, server</code> по адресу <code>localhost:8081</code> с помощью <code>sendto</code>. Сервер получает через <code>recvfrom</code> датаграмму и адрес отправителя. Он печатает сообщение и отправляет ответ <code>Hello, client</code> по этому адресу. Обе программы используют кодировку UTF-8.</p>
+<p>UDP не гарантирует доставку. Если за три секунды ответ не поступил, клиент печатает «Сервер не отвечает» и завершает работу.</p>
 <h3 id="_5">Код</h3>
 <div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">task1/server.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
@@ -1309,17 +1309,17 @@
     <span class="n">main</span><span class="p">()</span>
 </code></pre></div></td></tr></table></div>
 <h3 id="_6">Пример работы</h3>
-<p>В первом окне терминала запускается сервер командой <code>python3 server.py</code>, во втором клиент командой <code>python3 client.py</code>. Обе команды выполняются из папки <code>task1</code>. В окне сервера появляется сообщение клиента вместе с его адресом, клиент показывает ответ сервера.</p>
+<p>В папке <code>task1</code> я запустил <code>python3 server.py</code> в одном окне терминала и <code>python3 client.py</code> в другом. Сервер вывел сообщение и адрес клиента. Клиент получил ответ сервера.</p>
 <p><a href="../img/task1_server.png"><img alt="Окно сервера, задание 1" src="../img/task1_server.png" /></a></p>
 <p>Рисунок 1. Окно сервера</p>
 <p><a href="../img/task1_client.png"><img alt="Окно клиента, задание 1" src="../img/task1_client.png" /></a></p>
 <p>Рисунок 2. Окно клиента</p>
 <h2 id="2-tcp">Задание 2. Решение квадратного уравнения по TCP</h2>
 <h3 id="_7">Условие</h3>
-<p>Клиент запрашивает выполнение математической операции, параметры которой вводятся с клавиатуры. Сервер обрабатывает данные и возвращает результат клиенту. Нужно использовать библиотеку <code>socket</code> и протокол TCP. Операция выбирается по номеру в журнале. Вариантов четыре, они повторяются по кругу. Номеру 18 соответствует вариант 2, решение квадратного уравнения.</p>
+<p>Клиент запрашивает коэффициенты у пользователя и передает их серверу по TCP. Сервер выполняет вычисления и возвращает ответ. Для обмена нужна библиотека <code>socket</code>. Вариантов четыре, поэтому моему номеру 18 в журнале соответствует вариант 2. Требуется решить квадратное уравнение.</p>
 <h3 id="_8">Протокол обмена</h3>
-<p>TCP передаёт данные сплошным потоком байтов и границ сообщений не сохраняет. Границы задаёт сама программа. В работе одно сообщение занимает одну строку и заканчивается символом перевода строки. Кодировка сообщений UTF-8.</p>
-<p>Клиент спрашивает у пользователя коэффициенты <code>a</code>, <code>b</code> и <code>c</code>, подключается к <code>localhost:8082</code> и отправляет одну строку с тремя числами через пробел, например <code>1 -3 2</code>. Дробную часть можно отделять точкой или запятой. Сервер читает строку, решает уравнение ax² + bx + c = 0 и отвечает одной строкой. После ответа соединение закрывается, следующий запрос идёт по новому соединению.</p>
+<p>TCP передает поток байтов без границ сообщений. Для обозначения конца сообщения я выбрал перевод строки. Обе программы используют кодировку UTF-8.</p>
+<p>Клиент спрашивает у пользователя коэффициенты <code>a</code>, <code>b</code> и <code>c</code>, подключается к <code>localhost:8082</code> и отправляет одну строку с тремя числами через пробел, например <code>1 -3 2</code>. Дробную часть можно отделять точкой или запятой. Сервер читает строку, решает уравнение ax² + bx + c = 0 и отвечает одной строкой. После ответа соединение закрывается, следующий запрос идет по новому соединению.</p>
 <table>
 <thead>
 <tr>
@@ -1361,9 +1361,10 @@
 </tr>
 </tbody>
 </table>
-<p>Сервер также отклоняет с текстом ошибки число длиннее 30 символов и сообщение, которое вместе с переводом строки занимает больше 200 символов.</p>
-<p>Сервер переводит коэффициенты в обыкновенные дроби <code>Fraction</code>, поэтому дискриминант вычисляется точно, без ошибок округления. В ответе дискриминант и корни выводятся с точностью до десяти значащих цифр.</p>
-<p>Сервер закрывает соединение, если клиент молчит дольше трёх секунд. Клиент прекращает ожидание, если сервер молчит дольше пяти секунд. Клиентов сервер обслуживает по очереди.</p>
+<p>Сервер отклоняет число длиннее 30 символов или сообщение длиннее 200 символов с учетом перевода строки.</p>
+<p>Для вычисления дискриминанта я использовал обыкновенные дроби <code>Fraction</code>. Квадратный корень вычисляется с плавающей точкой. В формуле для двух корней <code>math.copysign</code> задает знак перед корнем из дискриминанта по знаку <code>b</code>. Это уменьшает потерю точности при вычитании близких чисел. Для <code>b = 0</code> берется положительный знак. На запрос <code>1 0 -4</code> сервер вернул корни <code>-2</code> и <code>2</code>.</p>
+<p>При выводе сервер оставляет до десяти значащих цифр. Если корни очень близки, после округления они могут выглядеть одинаково.</p>
+<p>Сервер закрывает соединение, если клиент молчит дольше трех секунд. Клиент прекращает ожидание, если сервер молчит дольше пяти секунд. Клиентов сервер обслуживает по очереди.</p>
 <h3 id="_9">Код</h3>
 <div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">task2/server.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">  1</span>
 <span class="normal">  2</span>
@@ -1668,7 +1669,7 @@
         <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Ввод прерван"</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
 <h3 id="_10">Пример работы</h3>
-<p>Сервер запускается из папки <code>task2</code> командой <code>python3 server.py</code>, клиент командой <code>python3 client.py</code>. На рисунках клиент запущен три раза. В первом запуске у уравнения два корня, во втором один корень, в третьем коэффициент <code>a</code> равен нулю, и сервер возвращает сообщение об ошибке.</p>
+<p>В папке <code>task2</code> я запустил сервер командой <code>python3 server.py</code>. В другом окне трижды выполнил <code>python3 client.py</code>. На первом примере сервер нашел два корня, на втором один. В третьем примере коэффициент <code>a</code> равен нулю, поэтому сервер вернул сообщение об ошибке.</p>
 <p><a href="../img/task2_server.png"><img alt="Окно сервера, задание 2" src="../img/task2_server.png" /></a></p>
 <p>Рисунок 3. Окно сервера с тремя запросами</p>
 <p><a href="../img/task2_client.png"><img alt="Окно клиента, задание 2" src="../img/task2_client.png" /></a></p>
@@ -1678,7 +1679,7 @@
 <p>Нужно реализовать серверную часть приложения. Клиент подключается к серверу и в ответ получает HTTP-сообщение с HTML-страницей, которую сервер загружает из файла <code>index.html</code>. Нужно использовать библиотеку <code>socket</code>.</p>
 <h3 id="_12">Протокол обмена</h3>
 <p>Сервер слушает порт 8083 и отвечает по протоколу HTTP версии 1.1, который работает поверх TCP. Клиентом может быть браузер или утилита <code>curl</code>.</p>
-<p>После подключения сервер читает запрос до пустой строки, которой заканчиваются заголовки. Первую строку запроса он печатает в консоль. Путь из запроса сервер не разбирает и на любой запрос отвечает одной и той же страницей. Условие требует только отдать страницу из файла <code>index.html</code>. Выбор действия по методу и пути появляется в задании 5.</p>
+<p>Сервер читает запрос до пустой строки в конце заголовков и печатает первую строку в консоль. Путь не влияет на выбор страницы. Для каждого запроса сервер пытается прочитать один и тот же файл <code>index.html</code>. Выбор действия по методу и пути реализован в задании 5.</p>
 <p>Ответ состоит из строки статуса, заголовков, пустой строки и тела. Телом служит содержимое файла <code>index.html</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">200</span> <span class="ne">OK</span>
 <span class="na">Content-Type</span><span class="o">:</span> <span class="l">text/html; charset=utf-8</span>
@@ -1688,8 +1689,8 @@
 <span class="cp">&lt;!DOCTYPE html&gt;</span>
 <span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ru"</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>Заголовок <code>Content-Length</code> содержит длину тела в байтах. Сервер читает файл в двоичном виде и берёт длину прочитанных данных. Длина в символах здесь не подходит, потому что русская буква в UTF-8 занимает два байта. Заголовок <code>Connection: close</code> сообщает клиенту, что после ответа сервер закроет соединение.</p>
-<p>Файл читается с диска при каждом запросе. Страницу можно менять без перезапуска сервера. Если файла <code>index.html</code> рядом с сервером нет, сервер отвечает статусом <code>404 Not Found</code> и короткой страницей с сообщением об ошибке.</p>
+<p>Заголовок <code>Content-Length</code> задает размер тела ответа в байтах. Для файла <code>index.html</code> я получил 1061 символ и 1251 байт. Разница связана с кодировкой UTF-8, в которой русская буква занимает два байта. Поэтому сервер читает файл в двоичном режиме и измеряет длину полученных данных. Заголовок <code>Connection: close</code> сообщает, что после ответа сервер закроет соединение.</p>
+<p>Файл читается с диска при каждом запросе, поэтому страницу можно менять без перезапуска сервера. Если файл недоступен, сервер возвращает <code>404 Not Found</code> и короткое сообщение об ошибке.</p>
 <h3 id="_13">Код</h3>
 <div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">task3/server.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
@@ -1944,12 +1945,12 @@
 <p>Рисунок 7. Страница в браузере по адресу http://localhost:8083</p>
 <h2 id="4">Задание 4. Многопользовательский чат</h2>
 <h3 id="_15">Условие</h3>
-<p>Нужно реализовать двухпользовательский или многопользовательский чат. В работе сделан многопользовательский вариант на TCP, для него обязательны библиотеки <code>socket</code> и <code>threading</code>. Участники должны различаться между собой, и у каждого должна быть возможность выйти из чата. Клиентский скрипт один для всех участников.</p>
+<p>Я выбрал многопользовательский чат по TCP. Для работы с сетью использовал <code>socket</code>, для одновременного обслуживания клиентов подключил <code>threading</code>. Каждый участник вводит свое имя и может выйти из чата. Все запускают один и тот же клиентский скрипт.</p>
 <h3 id="_16">Протокол обмена</h3>
 <p>Чат работает по TCP на порту 8084. Сервер и клиенты обмениваются текстовыми строками в кодировке UTF-8, каждое сообщение занимает одну строку.</p>
-<p>Сразу после подключения клиент отправляет имя участника. Сервер принимает имя, если оно непустое, не длиннее 20 символов, состоит только из букв и цифр и не занято другим участником. На подходящее имя сервер отвечает строкой <code>OK</code> и следом присылает список тех, кто уже в чате. Если в чате ещё никого нет, вместо списка приходит строка об этом. При отказе сервер присылает причину, клиент показывает её и спрашивает имя заново.</p>
-<p>Каждую следующую строку участника сервер рассылает всем остальным и добавляет перед текстом имя автора в квадратных скобках. Самому автору его сообщение не возвращается. Служебные строки о входе и выходе участников начинаются со звёздочки.</p>
-<p>Для выхода участник вводит команду <code>/exit</code>. Клиент передаёт её серверу и закрывает соединение. Сервер удаляет участника из списка и сообщает остальным о его выходе. Так же сервер поступает при обрыве соединения.</p>
+<p>Сразу после подключения клиент отправляет имя участника. Сервер принимает имя, если оно непустое, не длиннее 20 символов, состоит только из букв и цифр и не занято другим участником. На подходящее имя сервер отвечает строкой <code>OK</code> и следом присылает список тех, кто уже в чате. Если в чате еще никого нет, вместо списка приходит строка об этом. При отказе сервер присылает причину, клиент показывает ее и спрашивает имя заново.</p>
+<p>Каждую следующую строку участника сервер рассылает всем остальным и добавляет перед текстом имя автора в квадратных скобках. Самому автору его сообщение не возвращается. Служебные строки о входе и выходе участников начинаются со звездочки.</p>
+<p>Для выхода участник вводит команду <code>/exit</code>. Клиент передает ее серверу и закрывает соединение. Сервер удаляет участника из списка и сообщает остальным о его выходе. Так же сервер поступает при обрыве соединения.</p>
 <table>
 <thead>
 <tr>
@@ -2012,9 +2013,10 @@
 </tbody>
 </table>
 <h3 id="_17">Потоки</h3>
-<p>Сервер принимает подключения в главном потоке и для каждого клиента запускает отдельный поток с функцией <code>handle_client</code>. Благодаря этому сервер одновременно ждёт сообщения от всех участников. Участники хранятся в словаре <code>clients</code>. Ключом в нём служит сокет клиента, значением имя участника. Словарь общий для всех потоков, поэтому проверка имени, добавление, удаление и рассылка выполняются под блокировкой <code>clients_lock</code>.</p>
-<p>В клиенте два потока. Главный поток читает строки с клавиатуры и отправляет их серверу. Второй поток принимает строки от сервера и печатает их. Чужие сообщения появляются сразу, без ожидания ввода.</p>
-<p>Клиентский скрипт один. Каждый участник запускает <code>client.py</code> в своём окне терминала и вводит имя с клавиатуры.</p>
+<p>Сервер принимает подключения в главном потоке. Для каждого соединения он запускает <code>handle_client</code>, который читает строки клиента. В словаре <code>clients</code> ключом служит имя участника. По этому имени можно получить сокет и очередь исходящих сообщений. Проверку имени и запись в словарь я объединил под блокировкой <code>clients_lock</code>, чтобы два человека одновременно не заняли одно имя.</p>
+<p>Функция <code>broadcast</code> под той же блокировкой добавляет сообщение в очереди всех получателей. Поэтому у двух участников общие сообщения идут в одном порядке. У каждого получателя есть отдельный поток <code>send_messages</code>. Он извлекает строки из очереди по порядку и отправляет их через сокет без общей блокировки.</p>
+<p>Для каждого участника я ограничил очередь сотней сообщений. Если в ней нет места для следующей строки, сервер отключает этого участника. При проверке я задержал отправку одному клиенту. Второй продолжал получать сообщения и после того, как очередь первого переполнилась.</p>
+<p>У клиента главный поток читает ввод с клавиатуры и отправляет строки серверу. Второй поток принимает и печатает сообщения других участников, пока пользователь набирает текст.</p>
 <h3 id="_18">Код</h3>
 <div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">task4/server.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">  1</span>
 <span class="normal">  2</span>
@@ -2173,15 +2175,49 @@
 <span class="normal">155</span>
 <span class="normal">156</span>
 <span class="normal">157</span>
-<span class="normal">158</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span>
+<span class="normal">163</span>
+<span class="normal">164</span>
+<span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span>
+<span class="normal">179</span>
+<span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">queue</span><span class="w"> </span><span class="kn">import</span> <span class="n">Full</span><span class="p">,</span> <span class="n">Queue</span>
 
 <span class="n">HOST</span> <span class="o">=</span> <span class="s2">"localhost"</span>
 <span class="n">PORT</span> <span class="o">=</span> <span class="mi">8084</span>
 <span class="n">ENCODING</span> <span class="o">=</span> <span class="s2">"utf-8"</span>
 <span class="n">MAX_NAME_LENGTH</span> <span class="o">=</span> <span class="mi">20</span>
 <span class="n">MAX_LINE_LENGTH</span> <span class="o">=</span> <span class="mi">4096</span>
+<span class="n">MAX_MESSAGES</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="n">JOIN_TIMEOUT</span> <span class="o">=</span> <span class="mi">2</span>
 <span class="n">EXIT_COMMAND</span> <span class="o">=</span> <span class="s2">"/exit"</span>
 
@@ -2203,16 +2239,37 @@
     <span class="k">return</span> <span class="n">line</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">disconnect</span><span class="p">(</span><span class="n">connection</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">connection</span><span class="o">.</span><span class="n">shutdown</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">SHUT_RDWR</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">send_messages</span><span class="p">(</span><span class="n">connection</span><span class="p">,</span> <span class="n">outbox</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">text</span> <span class="o">=</span> <span class="n">outbox</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">text</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">return</span>
+            <span class="n">send_line</span><span class="p">(</span><span class="n">connection</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+        <span class="n">disconnect</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">broadcast</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">sender</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">slow_clients</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">with</span> <span class="n">clients_lock</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">connection</span> <span class="ow">in</span> <span class="n">clients</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">connection</span><span class="p">,</span> <span class="n">outbox</span> <span class="ow">in</span> <span class="n">clients</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
             <span class="k">if</span> <span class="n">connection</span> <span class="ow">is</span> <span class="n">sender</span><span class="p">:</span>
                 <span class="k">continue</span>
             <span class="k">try</span><span class="p">:</span>
-                <span class="n">send_line</span><span class="p">(</span><span class="n">connection</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
-            <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
-                <span class="k">pass</span>
+                <span class="n">outbox</span><span class="o">.</span><span class="n">put_nowait</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+            <span class="k">except</span> <span class="n">Full</span><span class="p">:</span>
+                <span class="n">slow_clients</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">connection</span> <span class="ow">in</span> <span class="n">slow_clients</span><span class="p">:</span>
+        <span class="n">disconnect</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">check_name</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
@@ -2225,7 +2282,7 @@
     <span class="k">return</span> <span class="kc">None</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="n">connection</span><span class="p">,</span> <span class="n">reader</span><span class="p">,</span> <span class="n">address</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="n">connection</span><span class="p">,</span> <span class="n">reader</span><span class="p">,</span> <span class="n">outbox</span><span class="p">):</span>
     <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
         <span class="n">line</span> <span class="o">=</span> <span class="n">read_line</span><span class="p">(</span><span class="n">reader</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span><span class="p">:</span>
@@ -2234,15 +2291,14 @@
         <span class="n">problem</span> <span class="o">=</span> <span class="n">check_name</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">problem</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">with</span> <span class="n">clients_lock</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">clients</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
-                    <span class="n">others</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">clients</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
-                    <span class="n">send_line</span><span class="p">(</span><span class="n">connection</span><span class="p">,</span> <span class="s2">"OK"</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">clients</span><span class="p">:</span>
+                    <span class="n">others</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">clients</span><span class="p">)</span>
+                    <span class="n">outbox</span><span class="o">.</span><span class="n">put_nowait</span><span class="p">(</span><span class="s2">"OK"</span><span class="p">)</span>
                     <span class="k">if</span> <span class="n">others</span><span class="p">:</span>
-                        <span class="n">send_line</span><span class="p">(</span><span class="n">connection</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"* Сейчас в чате: </span><span class="si">{</span><span class="n">others</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                        <span class="n">outbox</span><span class="o">.</span><span class="n">put_nowait</span><span class="p">(</span><span class="sa">f</span><span class="s2">"* Сейчас в чате: </span><span class="si">{</span><span class="n">others</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
                     <span class="k">else</span><span class="p">:</span>
-                        <span class="n">send_line</span><span class="p">(</span><span class="n">connection</span><span class="p">,</span> <span class="s2">"* Кроме вас в чате пока никого нет"</span><span class="p">)</span>
-                    <span class="n">clients</span><span class="p">[</span><span class="n">connection</span><span class="p">]</span> <span class="o">=</span> <span class="n">name</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Пользователь </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> подключился с адреса </span><span class="si">{</span><span class="n">address</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                        <span class="n">outbox</span><span class="o">.</span><span class="n">put_nowait</span><span class="p">(</span><span class="s2">"* Кроме вас в чате пока никого нет"</span><span class="p">)</span>
+                    <span class="n">clients</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">connection</span><span class="p">,</span> <span class="n">outbox</span><span class="p">)</span>
                     <span class="k">return</span> <span class="n">name</span>
             <span class="n">problem</span> <span class="o">=</span> <span class="s2">"Это имя уже занято"</span>
         <span class="n">send_line</span><span class="p">(</span><span class="n">connection</span><span class="p">,</span> <span class="n">problem</span><span class="p">)</span>
@@ -2251,11 +2307,18 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">handle_client</span><span class="p">(</span><span class="n">connection</span><span class="p">,</span> <span class="n">client_address</span><span class="p">):</span>
     <span class="n">address</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">client_address</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">client_address</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
     <span class="n">reader</span> <span class="o">=</span> <span class="n">connection</span><span class="o">.</span><span class="n">makefile</span><span class="p">(</span><span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="n">ENCODING</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"replace"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">outbox</span> <span class="o">=</span> <span class="n">Queue</span><span class="p">(</span><span class="n">MAX_MESSAGES</span><span class="p">)</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">with</span> <span class="n">connection</span><span class="p">,</span> <span class="n">reader</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">name</span> <span class="o">=</span> <span class="n">register</span><span class="p">(</span><span class="n">connection</span><span class="p">,</span> <span class="n">reader</span><span class="p">,</span> <span class="n">address</span><span class="p">)</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="n">register</span><span class="p">(</span><span class="n">connection</span><span class="p">,</span> <span class="n">reader</span><span class="p">,</span> <span class="n">outbox</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">return</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Пользователь </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> подключился с адреса </span><span class="si">{</span><span class="n">address</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">writer</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span>
+                <span class="n">target</span><span class="o">=</span><span class="n">send_messages</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">connection</span><span class="p">,</span> <span class="n">outbox</span><span class="p">),</span> <span class="n">daemon</span><span class="o">=</span><span class="kc">True</span>
+            <span class="p">)</span>
+            <span class="n">writer</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
             <span class="n">broadcast</span><span class="p">(</span><span class="sa">f</span><span class="s2">"* Пользователь </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> вошёл в чат"</span><span class="p">,</span> <span class="n">sender</span><span class="o">=</span><span class="n">connection</span><span class="p">)</span>
             <span class="k">while</span> <span class="ow">not</span> <span class="n">stopping</span><span class="o">.</span><span class="n">is_set</span><span class="p">():</span>
                 <span class="n">line</span> <span class="o">=</span> <span class="n">read_line</span><span class="p">(</span><span class="n">reader</span><span class="p">)</span>
@@ -2269,10 +2332,16 @@
         <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
             <span class="k">pass</span>
         <span class="k">finally</span><span class="p">:</span>
-            <span class="k">with</span> <span class="n">clients_lock</span><span class="p">:</span>
-                <span class="n">left_name</span> <span class="o">=</span> <span class="n">clients</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">connection</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">left_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">stopping</span><span class="o">.</span><span class="n">is_set</span><span class="p">():</span>
-                <span class="n">broadcast</span><span class="p">(</span><span class="sa">f</span><span class="s2">"* Пользователь </span><span class="si">{</span><span class="n">left_name</span><span class="si">}</span><span class="s2"> вышел из чата"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">with</span> <span class="n">clients_lock</span><span class="p">:</span>
+                    <span class="k">del</span> <span class="n">clients</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+                <span class="n">disconnect</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">outbox</span><span class="o">.</span><span class="n">put_nowait</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+                <span class="k">except</span> <span class="n">Full</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">stopping</span><span class="o">.</span><span class="n">is_set</span><span class="p">():</span>
+                    <span class="n">broadcast</span><span class="p">(</span><span class="sa">f</span><span class="s2">"* Пользователь </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> вышел из чата"</span><span class="p">)</span>
             <span class="k">with</span> <span class="n">connections_lock</span><span class="p">:</span>
                 <span class="n">connections</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span>
 
@@ -2281,10 +2350,7 @@
     <span class="k">with</span> <span class="n">connections_lock</span><span class="p">:</span>
         <span class="n">open_connections</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">connections</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">connection</span> <span class="ow">in</span> <span class="n">open_connections</span><span class="p">:</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="n">connection</span><span class="o">.</span><span class="n">shutdown</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">SHUT_RDWR</span><span class="p">)</span>
-        <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
-            <span class="k">pass</span>
+        <span class="n">disconnect</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">wait_for_threads</span><span class="p">():</span>
@@ -2547,7 +2613,7 @@
     <span class="n">main</span><span class="p">()</span>
 </code></pre></div></td></tr></table></div>
 <h3 id="_19">Пример работы</h3>
-<p>Для чата в папке <code>task4</code> выполняется та же команда <code>python3 server.py</code>, каждый участник запускает <code>python3 client.py</code> в отдельном окне. В примере три участника. Третий сначала вводит занятое имя Никита, получает отказ и входит под именем Макс. Никита и Анна обмениваются сообщениями, после этого Макс выходит командой <code>/exit</code>.</p>
+<p>В папке <code>task4</code> я запустил <code>python3 server.py</code> и открыл три окна терминала для команды <code>python3 client.py</code>. В примере три участника. Третий сначала вводит занятое имя Никита, получает отказ и входит под именем Макс. Никита и Анна обмениваются сообщениями, затем Макс выходит командой <code>/exit</code>.</p>
 <p><a href="../img/task4_server.png"><img alt="Окно сервера, задание 4" src="../img/task4_server.png" /></a></p>
 <p>Рисунок 8. Окно сервера</p>
 <p><a href="../img/task4_client_1.png"><img alt="Окно участника Никита, задание 4" src="../img/task4_client_1.png" /></a></p>
@@ -2558,9 +2624,9 @@
 <p>Рисунок 11. Участник Макс, отказ по занятому имени и выход из чата</p>
 <h2 id="5-">Задание 5. Веб-сервер с журналом оценок</h2>
 <h3 id="_20">Условие</h3>
-<p>Нужно написать веб-сервер, который обрабатывает запросы GET и POST с помощью библиотеки <code>socket</code>. Сервер принимает и записывает дисциплину и оценку по ней и отдаёт все оценки в виде HTML-страницы. Журнал группируется по предмету. Две оценки по одной дисциплине должны дать одну запись с названием и списком из двух оценок.</p>
+<p>Нужно написать веб-сервер, который обрабатывает запросы GET и POST с помощью библиотеки <code>socket</code>. Сервер принимает и записывает дисциплину и оценку по ней и отдает все оценки в виде HTML-страницы. Журнал группируется по предмету. Две оценки по одной дисциплине должны дать одну запись с названием и списком из двух оценок.</p>
 <h3 id="_21">Протокол обмена</h3>
-<p>Сервер слушает порт 8085 и разбирает HTTP-запросы вручную. Из первой строки он берёт метод и путь, затем читает заголовки до пустой строки. У запроса POST сервер читает ещё и тело, длина которого указана в заголовке <code>Content-Length</code>.</p>
+<p>Сервер слушает порт 8085. Из первой строки HTTP-запроса он получает метод и путь, затем читает заголовки до пустой строки. Если у запроса есть тело, сервер сверяет число полученных байтов со значением <code>Content-Length</code> до разбора формы.</p>
 <p>Сервер обслуживает один путь <code>/</code> и два метода.</p>
 <table>
 <thead>
@@ -2583,7 +2649,7 @@
 </tr>
 </tbody>
 </table>
-<p>Форма на странице отправляет поля в теле запроса в формате <code>application/x-www-form-urlencoded</code>. В сокращённом виде запрос на добавление оценки 4 по физике выглядит так.</p>
+<p>Форма на странице отправляет поля в теле запроса в формате <code>application/x-www-form-urlencoded</code>. В сокращенном виде запрос на добавление оценки 4 по физике выглядит так.</p>
 <div class="highlight"><pre><span></span><code><span class="nf">POST</span> <span class="nn">/</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
 <span class="na">Host</span><span class="o">:</span> <span class="l">localhost:8085</span>
 <span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/x-www-form-urlencoded</span>
@@ -2591,7 +2657,7 @@
 
 <span class="nt">discipline</span><span class="o">=</span><span class="s">%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0</span><span class="p">&amp;</span><span class="nt">grade</span><span class="o">=</span><span class="s">4</span>
 </code></pre></div>
-<p>Получив ответ <code>303 See Other</code>, браузер сам запрашивает адрес из заголовка <code>Location</code> и показывает обновлённую таблицу. При таком порядке обновление страницы не отправляет форму повторно.</p>
+<p>Получив ответ <code>303 See Other</code>, браузер сам запрашивает адрес из заголовка <code>Location</code> и показывает обновленную таблицу. Обновление страницы повторяет только GET, поэтому оценка не дублируется.</p>
 <p>На ошибочный запрос сервер отвечает страницей с описанием ошибки и соответствующим статусом.</p>
 <table>
 <thead>
@@ -2603,6 +2669,10 @@
 <tbody>
 <tr>
 <td>Неверная первая строка или заголовок запроса</td>
+<td><code>400 Bad Request</code></td>
+</tr>
+<tr>
+<td>Передача завершилась до получения всех байтов тела запроса</td>
 <td><code>400 Bad Request</code></td>
 </tr>
 <tr>
@@ -2627,12 +2697,13 @@
 </tr>
 </tbody>
 </table>
-<p>Соединение, по которому клиент замолчал на две секунды, не дослав первую строку запроса, сервер закрывает без ответа.</p>
+<p>Если за две секунды не поступила первая строка, сервер закрывает соединение без ответа. Если первая строка уже получена и чтение остальной части запроса прервалось по таймауту, сервер возвращает <code>408 Request Timeout</code>.</p>
+<p>Я проверил обрыв передачи после 23 байтов при объявленной длине 24 байта. Сервер ответил <code>400 Bad Request</code>. Следующий запрос GET показал пустой журнал. Когда я повторил запрос с правильной длиной, сервер вернул <code>303 See Other</code> и записал оценку.</p>
 <h3 id="_22">Хранение оценок</h3>
-<p>Журнал хранится в словаре <code>journal</code>. Ключом служит название дисциплины, приведённое к одному регистру методом <code>casefold</code>, поэтому «Математика» и «математика» считаются одной дисциплиной. Значение содержит название в том виде, в каком его ввели первый раз, и список оценок. Новая оценка по уже известной дисциплине добавляется в её список, отдельная запись для неё не создаётся. В таблице на странице каждой дисциплине соответствует одна строка со всеми её оценками.</p>
-<p>Журнал находится в памяти процесса и после перезапуска сервера пуст. Перед вставкой в HTML название дисциплины обрабатывается функцией <code>html.escape</code>, поэтому введённые теги выводятся как обычный текст.</p>
+<p>Для журнала я выбрал словарь <code>journal</code>. Метод <code>casefold</code> приводит название к общему виду для сравнения без учета регистра. Поэтому «Математика» и «математика» дают один ключ. В значении хранятся исходное название и список оценок. Когда по предмету приходит новая оценка, сервер добавляет ее к существующему списку. В таблице каждому предмету соответствует одна строка.</p>
+<p>Журнал находится в памяти процесса и после перезапуска сервера пуст. Перед вставкой в HTML название дисциплины обрабатывается функцией <code>html.escape</code>, поэтому введенные теги выводятся как обычный текст.</p>
 <h3 id="_23">Устройство сервера</h3>
-<p>Сервер оформлен классом <code>MyHTTPServer</code> по образцу базового класса из задания.</p>
+<p>Я использовал структуру базового класса из задания. В <code>MyHTTPServer</code> разбор запроса отделен от проверки данных и формирования ответа.</p>
 <table>
 <thead>
 <tr>
@@ -2643,7 +2714,7 @@
 <tbody>
 <tr>
 <td><code>serve_forever</code></td>
-<td>создаёт слушающий сокет и в цикле принимает подключения</td>
+<td>создает слушающий сокет и в цикле принимает подключения</td>
 </tr>
 <tr>
 <td><code>serve_client</code></td>
@@ -2659,7 +2730,7 @@
 </tr>
 <tr>
 <td><code>read_body</code></td>
-<td>читает тело запроса по длине из <code>Content-Length</code></td>
+<td>сверяет размер полученного тела с <code>Content-Length</code></td>
 </tr>
 <tr>
 <td><code>handle_request</code></td>
@@ -2969,7 +3040,10 @@
 <span class="normal">279</span>
 <span class="normal">280</span>
 <span class="normal">281</span>
-<span class="normal">282</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
+<span class="normal">282</span>
+<span class="normal">283</span>
+<span class="normal">284</span>
+<span class="normal">285</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">html</span><span class="w"> </span><span class="kn">import</span> <span class="n">escape</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">urllib.parse</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_qs</span><span class="p">,</span> <span class="n">urlsplit</span>
 
@@ -3097,7 +3171,7 @@
                 <span class="k">try</span><span class="p">:</span>
                     <span class="n">connection</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">server_socket</span><span class="o">.</span><span class="n">accept</span><span class="p">()</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">serve_client</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span>
-                <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+                <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
                     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ошибка при обработке запроса: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">finally</span><span class="p">:</span>
             <span class="n">server_socket</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
@@ -3169,7 +3243,10 @@
             <span class="n">length</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">length</span> <span class="o">&lt;=</span> <span class="n">MAX_BODY</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">bad_request</span><span class="p">(</span><span class="s2">"Неверный заголовок Content-Length"</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">reader</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">length</span><span class="p">)</span>
+        <span class="n">body</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">length</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">body</span><span class="p">)</span> <span class="o">!=</span> <span class="n">length</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">bad_request</span><span class="p">(</span><span class="s2">"Тело запроса получено не полностью"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">body</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">handle_request</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">path</span> <span class="o">!=</span> <span class="s2">"/"</span><span class="p">:</span>
@@ -3253,10 +3330,10 @@
         <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Сервер остановлен"</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
 <h3 id="_25">Пример работы</h3>
-<p>Сервер журнала запускается в папке <code>task5</code> командой <code>python3 server.py</code>. В браузере по адресу <code>http://localhost:8085</code> через форму добавлены оценки 5 и 4 по математике и оценка 3 по физике. Обе оценки по математике попали в одну строку таблицы.</p>
+<p>В папке <code>task5</code> я запустил <code>python3 server.py</code>. В браузере по адресу <code>http://localhost:8085</code> через форму добавил оценки 5 и 4 по математике и оценку 3 по физике. Обе оценки по математике попали в одну строку таблицы.</p>
 <p><a href="../img/task5_browser.png"><img alt="Журнал оценок в браузере, задание 5" src="../img/task5_browser.png" /></a></p>
-<p>Рисунок 12. Журнал после трёх оценок из формы</p>
-<p>Запрос POST можно отправить и из терминала. Первая команда передаёт оценку 6 и получает ответ <code>400 Bad Request</code>, вторая передаёт оценку 4 и получает ответ <code>303 See Other</code>.</p>
+<p>Рисунок 12. Журнал после трех оценок из формы</p>
+<p>Запрос POST можно отправить и из терминала. Первая команда передает оценку 6 и получает ответ <code>400 Bad Request</code>, вторая передает оценку 4 и получает ответ <code>303 See Other</code>.</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>-i<span class="w"> </span>--data-urlencode<span class="w"> </span><span class="s2">"discipline=Физика"</span><span class="w"> </span>--data-urlencode<span class="w"> </span><span class="s2">"grade=6"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>http://localhost:8085/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"HTTP|&lt;p&gt;"</span>
 curl<span class="w"> </span>-s<span class="w"> </span>-i<span class="w"> </span>--data-urlencode<span class="w"> </span><span class="s2">"discipline=Физика"</span><span class="w"> </span>--data-urlencode<span class="w"> </span><span class="s2">"grade=4"</span><span class="w"> </span><span class="se">\</span>
@@ -3270,7 +3347,7 @@ curl<span class="w"> </span>-s<span class="w"> </span>-i<span class="w"> </span>
 <p><a href="../img/task5_browser_after_curl.png"><img alt="Журнал оценок после запроса из curl, задание 5" src="../img/task5_browser_after_curl.png" /></a></p>
 <p>Рисунок 15. Журнал после запроса из curl</p>
 <h2 id="_26">Вывод</h2>
-<p>В работе реализованы пять программ на сокетах. В задании с UDP обмен свёлся к двум датаграммам без соединения. В TCP границы сообщений пришлось задавать самому, для этого каждое сообщение передаётся отдельной строкой. HTTP оказался текстовым форматом поверх TCP, в котором важно точно собрать строку статуса, заголовки и длину тела в байтах. В чате я разобрался, как обслуживать нескольких клиентов в отдельных потоках и защищать общий словарь блокировкой. В последнем задании сервер сам разбирает запросы GET и POST и хранит оценки сгруппированными по дисциплинам.</p>
+<p>В первом задании клиент и сервер обменялись двумя датаграммами UDP. В заданиях с TCP я разделял сообщения переводом строки. Для HTTP размер тела передавал в байтах через <code>Content-Length</code>. В чате отдельные очереди позволили продолжать рассылку при задержке у одного получателя. В журнале оценки по одному предмету попадают в одну строку, а неполный запрос не меняет данные.</p>
 
 
 

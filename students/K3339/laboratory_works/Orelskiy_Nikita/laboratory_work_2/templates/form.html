@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ back_url or url('race_list') }}">← Вернуться</a>
+<section class="form-panel"><h1>{{ title }}</h1>
+  <form method="post" novalidate>
+    {{ csrf_input }}
+    {% if form.non_field_errors() %}<div class="form-errors" role="alert">{{ form.non_field_errors() }}</div>{% endif %}
+    {% for field in form %}<div class="field{% if field.errors %} field-error{% endif %}">{{ field.label_tag() }}{{ field }}{% if field.help_text %}<div class="help-text">{{ field.help_text }}</div>{% endif %}{% if field.errors %}<div class="form-errors" role="alert">{{ field.errors }}</div>{% endif %}</div>{% endfor %}
+    <button type="submit">{{ submit or 'Сохранить' }}</button>
+  </form>
+</section>
+{% endblock %}

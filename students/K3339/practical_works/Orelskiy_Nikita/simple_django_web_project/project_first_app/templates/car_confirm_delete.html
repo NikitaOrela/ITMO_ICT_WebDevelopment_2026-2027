@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Удаление автомобиля{% endblock %}
+{% block content %}
+<h1>Удаление автомобиля</h1>
+<div class="card"><p>Удалить {{ object }} вместе с его историей владения?</p>
+<form method="post">{% csrf_token %}<button class="danger" type="submit">Подтвердить удаление</button> <a href="{{ object.get_absolute_url }}">Отмена</a></form></div>
+{% endblock %}

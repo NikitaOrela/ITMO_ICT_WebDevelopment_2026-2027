@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Владельцы автомобилей{% endblock %}
+{% block content %}
+<div class="heading"><h1>Владельцы автомобилей</h1><a class="button" href="{% url 'owner-create' %}">Добавить владельца</a></div>
+<p class="lead">Личные данные и карточки владельцев доступны сотрудникам с правом просмотра.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Владелец</th><th>Дата рождения</th><th>Паспорт</th><th>Домашний адрес</th><th>Национальность</th></tr></thead>
+<tbody>{% for owner in owners %}<tr>
+<td><a href="{{ owner.get_absolute_url }}">{{ owner }}</a></td>
+<td>{{ owner.birth_date|date:'d.m.Y'|default:'Не указана' }}</td>
+<td>{{ owner.passport_number }}</td><td>{{ owner.home_address }}</td><td>{{ owner.nationality }}</td>
+</tr>{% empty %}<tr><td colspan="5">Владельцев пока нет.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

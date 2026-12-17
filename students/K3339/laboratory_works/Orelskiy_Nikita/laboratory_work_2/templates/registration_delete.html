@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Удаление регистрации{% endblock %}
+{% block content %}
+<section class="form-panel compact"><h1>Удаление регистрации</h1><p>Удалить вашу регистрацию на гонку «{{ registration.race.title }}» со стартовым номером {{ registration.race_number }}?</p><p class="small">Регистрации с опубликованными результатами защищены от удаления, чтобы сохранить таблицу итогов.</p><form method="post">{{ csrf_input }}<div class="actions"><button class="danger" type="submit">Удалить регистрацию</button><a class="button secondary" href="{{ url('my_registrations') }}">Отмена</a></div></form></section>
+{% endblock %}

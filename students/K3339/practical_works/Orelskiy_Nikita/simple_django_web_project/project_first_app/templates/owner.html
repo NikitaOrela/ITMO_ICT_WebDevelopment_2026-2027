@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}{{ owner }}{% endblock %}
+{% block content %}
+<h1>{{ owner }}</h1>
+<div class="card"><dl>
+<dt>Логин</dt><dd>{{ owner.username }}</dd>
+<dt>Дата рождения</dt><dd>{{ owner.birth_date|date:'d.m.Y'|default:'Не указана' }}</dd>
+<dt>Номер паспорта</dt><dd>{{ owner.passport_number|default:'Не указан' }}</dd>
+<dt>Домашний адрес</dt><dd>{{ owner.home_address|default:'Не указан' }}</dd>
+<dt>Национальность</dt><dd>{{ owner.nationality|default:'Не указана' }}</dd>
+</dl></div>
+<h2>История владения</h2>
+<div class="table-wrap"><table><thead><tr><th>Автомобиль</th><th>Начало</th><th>Окончание</th></tr></thead><tbody>
+{% for ownership in owner.ownerships.all %}<tr><td>{% if ownership.car %}<a href="{{ ownership.car.get_absolute_url }}">{{ ownership.car }}</a>{% else %}Не указан{% endif %}</td><td>{{ ownership.start_date|date:'d.m.Y H:i'|default:'Не указано' }}</td><td>{{ ownership.end_date|date:'d.m.Y H:i'|default:'Продолжается' }}</td></tr>
+{% empty %}<tr><td colspan="3">Владений пока нет.</td></tr>{% endfor %}
+</tbody></table></div>
+<h2>Водительские удостоверения</h2>
+{% for license in owner.driving_licenses.all %}<p>{{ license.number }} · категория {{ license.get_license_type_display }} · выдано {{ license.issued_at|date:'d.m.Y' }}</p>{% empty %}<p>Удостоверения пока не добавлены.</p>{% endfor %}
+{% endblock %}

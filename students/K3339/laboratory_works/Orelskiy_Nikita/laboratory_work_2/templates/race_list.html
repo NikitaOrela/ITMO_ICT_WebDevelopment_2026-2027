@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Календарь гонок{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><p class="eyebrow">Сезон автогонок</p><h1>Календарь гонок</h1><p>Выберите соревнование, зарегистрируйтесь и следите за результатами заездов.</p></div>
+  {% if request.user.is_staff %}<a class="button" href="{{ url('race_create') }}">Добавить гонку</a>{% endif %}
+</section>
+<form method="get" class="filters">
+  <div><label for="search">Название или трасса</label><input id="search" name="q" value="{{ q }}" placeholder="Например, Северное кольцо" maxlength="120"></div>
+  <div>
+    <label for="status">Регистрация</label>
+    <select id="status" name="status">
+      <option value="">Все гонки</option>
+      <option value="open" {% if status == 'open' %}selected{% endif %}>Открыта</option>
+      <option value="closed" {% if status == 'closed' %}selected{% endif %}>Закрыта</option>
+    </select>
+  </div>
+  <button type="submit">Найти</button><a class="text-link" href="{{ url('race_list') }}">Сбросить</a>
+</form>
+<p class="result-count">Найдено гонок {{ page.paginator.count }}</p>
+<div class="race-grid">
+  {% for race in page.object_list %}
+    <article class="race-card">
+      <div class="card-top"><time datetime="{{ race.date.isoformat() }}">{{ race.date.strftime('%d.%m.%Y') }}</time><span class="badge {% if race.registration_open %}badge-open{% endif %}">{% if race.registration_open %}Регистрация открыта{% else %}Регистрация закрыта{% endif %}</span></div>
+      <h2><a href="{{ url('race_detail', args=[race.pk]) }}">{{ race.title }}</a></h2>
+      <p class="location">{{ race.place }}</p>
+      <p class="card-description">{{ race.description|truncate(150) }}</p>
+      <a class="text-link" href="{{ url('race_detail', args=[race.pk]) }}">Участники и результаты →</a>
+    </article>
+  {% else %}
+    <p class="empty">Гонок по этим условиям пока нет. Попробуйте другой запрос.</p>
+  {% endfor %}
+</div>
+{% if page.paginator.num_pages > 1 %}
+<nav class="pagination" aria-label="Страницы гонок">
+  {% if page.has_previous() %}<a class="button secondary" href="?{{ query_string }}&page={{ page.previous_page_number() }}">Предыдущая</a>{% endif %}
+  <span>Страница {{ page.number }} из {{ page.paginator.num_pages }}</span>
+  {% if page.has_next() %}<a class="button secondary" href="?{{ query_string }}&page={{ page.next_page_number() }}">Следующая</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

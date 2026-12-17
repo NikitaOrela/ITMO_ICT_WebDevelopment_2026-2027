@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ race.title }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url('race_list') }}">← Календарь гонок</a>
+<section class="page-heading">
+  <div><p class="eyebrow">{{ race.place }} · {{ race.date.strftime('%d.%m.%Y') }}</p><h1>{{ race.title }}</h1><p>{{ race.description }}</p></div>
+  <span class="badge {% if race.registration_open %}badge-open{% endif %}">{% if race.registration_open %}Регистрация открыта{% else %}Регистрация закрыта{% endif %}</span>
+</section>
+<div class="actions">
+  {% if registration %}
+    <a class="button" href="{{ url('registration_edit', args=[registration.pk]) }}">Изменить мою регистрацию</a>
+    <a class="button secondary" href="{{ url('registration_delete', args=[registration.pk]) }}">Удалить мою регистрацию</a>
+  {% elif race.registration_open %}
+    <a class="button" href="{{ url('registration_create', args=[race.pk]) }}">Зарегистрироваться на гонку</a>
+  {% endif %}
+  {% if request.user.is_staff %}
+    <a class="button secondary" href="{{ url('race_edit', args=[race.pk]) }}">Изменить гонку</a>
+    <a class="button secondary" href="{{ url('heat_create', args=[race.pk]) }}">Добавить заезд</a>
+  {% endif %}
+</div>
+<section class="section">
+  <h2>Участники</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Номер</th><th>Гонщик</th><th>Команда и автомобиль</th><th>Опыт в годах и класс</th></tr></thead>
+    <tbody>
+      {% for entry in registrations %}
+      <tr><td class="number">{{ entry.race_number }}</td><td><strong>{{ entry.driver.full_name }}</strong><p class="small">{{ entry.driver.bio }}</p></td><td><strong>{{ entry.team }}</strong><p class="small">{{ entry.car_description }}</p></td><td>{{ entry.driver.experience_years }}<p class="small">{{ entry.driver.get_driver_class_display() }}</p></td></tr>
+      {% else %}<tr><td colspan="4">Участники пока не зарегистрировались.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+<section class="section">
+  <h2>Заезды и результаты</h2>
+  {% for heat in heats %}
+  <div class="heat-heading"><div><h3>{{ heat.title }}</h3><p class="small">{{ (heat.starts_at|localtime).strftime('%d.%m.%Y в %H:%M') }} · московское время</p></div>
+    {% if request.user.is_staff %}<div class="actions"><a class="text-link" href="{{ url('heat_edit', args=[race.pk, heat.pk]) }}">Изменить заезд</a><a class="button secondary" href="{{ url('result_create', args=[heat.pk]) }}">Добавить результат</a></div>{% endif %}
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Место</th><th>Номер</th><th>Гонщик</th><th>Время</th><th>Примечание</th>{% if request.user.is_staff %}<th>Управление</th>{% endif %}</tr></thead>
+    <tbody>{% for result in heat.results.all() %}<tr><td class="position">{{ result.position }}</td><td>{{ result.start_number }}</td><td>{{ result.registration.driver.full_name }}</td><td class="timing">{{ result.duration }}</td><td>{{ result.note or 'Без примечания' }}</td>{% if request.user.is_staff %}<td><a href="{{ url('result_edit', args=[heat.pk, result.pk]) }}">Изменить</a></td>{% endif %}</tr>{% else %}<tr><td colspan="{{ 6 if request.user.is_staff else 5 }}">Результаты этого заезда ещё не опубликованы.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<p class="empty">Расписание заездов пока не опубликовано.</p>{% endfor %}
+</section>
+<section class="section">
+  <div class="heat-heading"><h2>Комментарии и отзывы</h2><a class="button secondary" href="{{ url('comment_create', args=[race.pk]) }}">Написать комментарий</a></div>
+  {% if not request.user.is_authenticated %}<p class="small">Для отправки комментария нужно войти в учётную запись.</p>{% endif %}
+  <div class="comments">{% for comment in comments %}<article class="comment"><div class="comment-top"><strong>{{ comment.author.username }}</strong><span class="rating">{{ comment.rating }} / 10</span></div><p class="small">{{ comment.get_kind_display() }} · заезд {{ comment.race_date.strftime('%d.%m.%Y') }}</p><p class="comment-text">{{ comment.text }}</p><time class="small">Добавлено {{ (comment.created_at|localtime).strftime('%d.%m.%Y в %H:%M') }}</time></article>{% else %}<p class="empty">Комментариев пока нет.</p>{% endfor %}</div>
+</section>
+{% endblock %}

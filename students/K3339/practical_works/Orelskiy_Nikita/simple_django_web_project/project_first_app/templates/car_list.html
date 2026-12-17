@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Автомобили{% endblock %}
+{% block content %}
+<div class="heading"><h1>Автомобили</h1>{% if perms.project_first_app.add_car %}<a class="button" href="{% url 'car-create' %}">Добавить автомобиль</a>{% endif %}</div>
+<p class="lead">Реестр автомобилей с историей смены владельцев.</p>
+<div class="grid">{% for car in cars %}<article class="card">
+<p class="plate">{{ car.registration_number }}</p>
+<h2><a href="{{ car.get_absolute_url }}">{{ car.brand }} {{ car.model_name }}</a></h2>
+<p>{{ car.color|default:'Цвет не указан' }}</p>
+<a class="text-link" href="{{ car.get_absolute_url }}">Открыть карточку →</a>
+</article>{% empty %}<p>Автомобилей пока нет.</p>{% endfor %}</div>
+{% endblock %}

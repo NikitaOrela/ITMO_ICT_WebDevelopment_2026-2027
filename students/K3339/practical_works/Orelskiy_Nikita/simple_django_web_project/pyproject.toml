@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-project-orelskiy-practice"
+version = "1.0.0"
+requires-python = ">=3.10,<3.11"
+dependencies = ["Django==3.2.25", "psycopg2-binary==2.9.11"]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.5", "pytest-django==4.8.0", "ruff==0.17.3", "black==25.1.0"]
+
+[tool.setuptools.packages.find]
+include = ["django_project_orelskiy*", "project_first_app*"]
+
+[tool.setuptools.package-data]
+project_first_app = ["templates/*.html", "templates/registration/*.html", "templates/admin/*.html", "static/practice/*.css"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "django_project_orelskiy.test_settings"
+python_files = ["test_*.py"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"django_project_orelskiy/test_settings.py" = ["E402", "F403"]
+"project_first_app/migrations/*.py" = ["E501"]
+
+[tool.black]
+target-version = ["py310"]
+line-length = 88

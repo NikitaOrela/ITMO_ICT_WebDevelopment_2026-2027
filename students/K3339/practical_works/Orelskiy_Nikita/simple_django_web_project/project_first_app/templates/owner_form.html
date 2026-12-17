@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Новый владелец{% endblock %}
+{% block content %}
+<h1>Новый владелец</h1>
+<p class="lead">Создайте учётную запись и заполните данные автовладельца.</p>
+<form class="card form" method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Создать пользователя</button></form>
+{% endblock %}

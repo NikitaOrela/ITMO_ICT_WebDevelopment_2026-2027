@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{{ object.brand }} {{ object.model_name }}{% endblock %}
+{% block content %}
+<p class="plate">{{ object.registration_number }}</p><h1>{{ object.brand }} {{ object.model_name }}</h1>
+<p class="lead">{{ object.color|default:'Цвет не указан' }}</p>
+<div class="actions">
+{% if perms.project_first_app.change_car %}<a class="button" href="{% url 'car-update' object.pk %}">Редактировать</a>{% endif %}
+{% if perms.project_first_app.delete_car %}<a class="button secondary" href="{% url 'car-delete' object.pk %}">Удалить</a>{% endif %}
+</div>
+<h2>История владения</h2>
+<div class="table-wrap"><table><thead><tr><th>Владелец</th><th>Начало</th><th>Окончание</th></tr></thead><tbody>
+{% for ownership in object.ownerships.all %}<tr><td>{{ ownership.owner|default:'Не указан' }}</td><td>{{ ownership.start_date|date:'d.m.Y H:i'|default:'Не указано' }}</td><td>{{ ownership.end_date|date:'d.m.Y H:i'|default:'Продолжается' }}</td></tr>
+{% empty %}<tr><td colspan="3">Владения пока не добавлены.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

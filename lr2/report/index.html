@@ -1,0 +1,1564 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../../lr1/report/">
+      
+      
+        <link rel="next" href="../../practice2/report/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Отчёт - Веб-программирование. Орельский Никита. K3339</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../.." title="Веб-программирование. Орельский Никита. K3339" class="md-header__button md-logo" aria-label="Веб-программирование. Орельский Никита. K3339" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Веб-программирование. Орельский Никита. K3339
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Отчёт
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Веб-программирование. Орельский Никита. K3339" class="md-nav__button md-logo" aria-label="Веб-программирование. Орельский Никита. K3339" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Веб-программирование. Орельский Никита. K3339
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР1
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР1
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lr1/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Цель работы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Индивидуальный вариант
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Использованные технологии
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Структура проекта
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Модель данных
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Путь запроса
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Регистрация и права доступа
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Маршруты
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Список гонок
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Страница гонки
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Создание учетной записи и вход
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Профиль гонщика
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Регистрация на гонку
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Комментарии
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Управление через клиентский интерфейс
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#django-admin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Django-admin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jinja2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Шаблоны Jinja2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Соответствие варианту
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сценарий демонстрации
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка работы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вывод
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Источники
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практики к ЛР2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Практики к ЛР2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice2/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Цель работы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Индивидуальный вариант
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Использованные технологии
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Структура проекта
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Модель данных
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Путь запроса
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Регистрация и права доступа
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Маршруты
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Список гонок
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Страница гонки
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Создание учетной записи и вход
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Профиль гонщика
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Регистрация на гонку
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Комментарии
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Управление через клиентский интерфейс
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#django-admin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Django-admin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jinja2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Шаблоны Jinja2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Соответствие варианту
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сценарий демонстрации
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка работы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вывод
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Источники
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="2">Лабораторная работа 2</h1>
+<p>Орельский Никита Сергеевич, группа K3339.</p>
+<h2 id="_1">Цель работы</h2>
+<p>Разработать сайт на Django с хранением данных в PostgreSQL. В работе нужно связать модели, формы, представления и шаблоны, организовать регистрацию пользователей и разграничить их права.</p>
+<h2 id="_2">Индивидуальный вариант</h2>
+<p>Мой номер в журнале 18. Варианты повторяются через шесть номеров, поэтому мне соответствует вариант 6, табло победителей автогонок. На сайте хранятся гонки, профили гонщиков, регистрации, заезды, результаты и комментарии.</p>
+<p>Пользователь просматривает расписание, заполняет профиль и записывается на выбранную гонку. Организатор задает параметры соревнования, создает заезды и публикует результаты. Итоговая таблица находится на странице гонки и доступна посетителям без входа.</p>
+<h2 id="_3">Использованные технологии</h2>
+<p>Проект использует Python 3.10, Django 3.2.25, Jinja2 3.1.6, psycopg2-binary 2.9.11 и PostgreSQL 17. Зависимости записаны в <code>pyproject.toml</code>. Клиентские страницы оформлены собственным CSS. JavaScript для работы форм не требуется.</p>
+<p>Ветка Django 3 выбрана в соответствии с условием лабораторной работы. Окружение Python 3.10 создается отдельно через uv, системный интерпретатор не изменяется.</p>
+<p>Основной проект называется <code>raceboard</code>, приложение с предметной областью называется <code>races</code>. Для страниц сайта используется настоящий backend Jinja2. Стандартный движок Django Templates также подключен, поскольку его использует Django-admin.</p>
+<h2 id="_4">Структура проекта</h2>
+<table>
+<thead>
+<tr>
+<th>Файл или папка</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>manage.py</code></td>
+<td>Запуск команд Django</td>
+</tr>
+<tr>
+<td><code>raceboard/settings.py</code></td>
+<td>Настройки PostgreSQL, шаблонов, пользователей и локализации</td>
+</tr>
+<tr>
+<td><code>raceboard/urls.py</code></td>
+<td>Подключение маршрутов приложения, входа и админки</td>
+</tr>
+<tr>
+<td><code>raceboard/jinja2.py</code></td>
+<td>Подключение функций URL, static и сообщений к Jinja2</td>
+</tr>
+<tr>
+<td><code>races/models.py</code></td>
+<td>Модели предметной области и ограничения данных</td>
+</tr>
+<tr>
+<td><code>races/forms.py</code></td>
+<td>Формы ввода и проверки полей</td>
+</tr>
+<tr>
+<td><code>races/views.py</code></td>
+<td>Обработка запросов и проверка прав</td>
+</tr>
+<tr>
+<td><code>races/urls.py</code></td>
+<td>Адреса страниц сайта</td>
+</tr>
+<tr>
+<td><code>races/admin.py</code></td>
+<td>Регистрация моделей в Django-admin</td>
+</tr>
+<tr>
+<td><code>templates/</code></td>
+<td>Клиентские шаблоны Jinja2</td>
+</tr>
+<tr>
+<td><code>admin_templates/</code></td>
+<td>Шаблон административной панели с POST-формой выхода</td>
+</tr>
+<tr>
+<td><code>static/</code></td>
+<td>Стили интерфейса</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">Модель данных</h2>
+<table>
+<thead>
+<tr>
+<th>Модель</th>
+<th>Основные данные</th>
+<th>Связи</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Race</code></td>
+<td>Название, трасса, дата, описание, открыта ли регистрация</td>
+<td>Одна гонка содержит регистрации, заезды и комментарии</td>
+</tr>
+<tr>
+<td><code>DriverProfile</code></td>
+<td>ФИО, команда, автомобиль, описание, опыт, класс</td>
+<td>Один профиль связан с одним пользователем</td>
+</tr>
+<tr>
+<td><code>Registration</code></td>
+<td>Стартовый номер, команда и автомобиль на выбранную гонку</td>
+<td>Ссылка на гонку и профиль гонщика</td>
+</tr>
+<tr>
+<td><code>Heat</code></td>
+<td>Название заезда и время его начала</td>
+<td>Ссылка на гонку</td>
+</tr>
+<tr>
+<td><code>Result</code></td>
+<td>Номер на старте, время прохождения, место, примечание</td>
+<td>Ссылки на заезд и регистрацию участника</td>
+</tr>
+<tr>
+<td><code>Comment</code></td>
+<td>Дата заезда, текст, тип, рейтинг, время добавления</td>
+<td>Ссылки на гонку и автора</td>
+</tr>
+</tbody>
+</table>
+<p>Учетная запись хранит данные входа. Профиль гонщика вынесен в <code>DriverProfile</code>, чтобы поля команды, автомобиля и спортивного опыта не смешивались с паролем и настройками пользователя. Связь <code>OneToOneField</code> разрешает одному пользователю иметь один профиль.</p>
+<p>В регистрации отдельно сохраняются команда и автомобиль на конкретную гонку. Эти значения сначала подставляются из профиля. Участник может изменить их для отдельного соревнования, сохранив основные данные профиля.</p>
+<p>Гонка может включать несколько заездов. Результат относится к одному заезду и одной регистрации. Поэтому один гонщик может получить несколько результатов в разных заездах одного соревнования.</p>
+<p>Поля <code>race</code> и <code>driver</code> образуют уникальную пару в <code>Registration</code>. Ограничение запрещает повторную регистрацию одного гонщика на ту же гонку. Другая уникальная пара, <code>race</code> и <code>race_number</code>, не позволяет участникам одной гонки занять одинаковый стартовый номер.</p>
+<p>В модели <code>Result</code> запрещены повторная запись участника в одном заезде и одинаковое место у двух участников одного заезда. Длительность должна быть положительной. Метод <code>clean</code> дополнительно проверяет, что регистрация участника относится к той же гонке, что и заезд.</p>
+<p>Дата заезда и дата в отзыве должны совпадать с датой гонки. В <code>Comment.clean()</code> я сравниваю выбранный день с датой гонки. При сохранении комментария вызываю <code>full_clean()</code>, поэтому правило работает в форме и при прямом вызове <code>save()</code>. Если у гонки уже есть заезды или комментарии, ее дату изменить нельзя. Для рейтинга допустимы целые числа от 1 до 10.</p>
+<p>При сохранении результата я записываю стартовый номер в <code>Result.start_number</code>. В списке участников отображается текущая заявка. В таблице завершенного заезда остается номер, под которым участник получил результат. Пара заезда и стартового номера уникальна. При обновлении старой базы миграция берет номер из заявки на момент обновления. Более ранние изменения номера в прежней схеме не сохранялись.</p>
+<h2 id="_6">Путь запроса</h2>
+<p>Браузер отправляет HTTP-запрос. Django находит подходящий маршрут в <code>urls.py</code> и вызывает функцию представления. Представление обращается к моделям через ORM, подготавливает данные и передает их в шаблон. Jinja2 формирует HTML, который Django возвращает браузеру.</p>
+<p>При открытии формы методом GET сервер показывает поля. При POST создается форма с переданными данными. Вызов <code>is_valid()</code> проверяет типы, обязательность полей и ограничения модели. При успешном сохранении сервер перенаправляет пользователя на страницу результата. Обновление этой страницы не отправляет форму повторно.</p>
+<p>Так в Django распределяются обязанности MVC. Модели отвечают за данные. HTML-шаблоны представляют интерфейс. Функции в <code>views.py</code> вместе с маршрутизацией выполняют работу контроллера. В терминологии Django эту организацию также называют MTV.</p>
+<h2 id="_7">Регистрация и права доступа</h2>
+<p>Форма <code>SignupForm</code> наследует <code>UserCreationForm</code>. Django проверяет повтор пароля и сохраняет его хеш. После регистрации выполняется вход, затем открывается профиль гонщика. Автор комментария и владелец регистрации берутся из <code>request.user</code>. Пользователь не выбирает чужой идентификатор в форме.</p>
+<p>В представлениях изменения и удаления регистрации объект выбирается по двум условиям. Его идентификатор должен совпадать с адресом страницы, а связанный профиль должен принадлежать текущему пользователю. Если чужую ссылку ввести вручную, объект не будет найден для этого пользователя.</p>
+<p>Декоратор <code>staff_required</code> сначала проверяет вход, затем поле <code>is_staff</code>. Он защищает создание и изменение гонок, заездов и результатов. Обычный пользователь не получает доступ к этим действиям даже при прямом обращении к адресу.</p>
+<table>
+<thead>
+<tr>
+<th>Действие</th>
+<th>Посетитель</th>
+<th>Пользователь</th>
+<th>Организатор</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Просмотр гонок, участников и результатов</td>
+<td>Да</td>
+<td>Да</td>
+<td>Да</td>
+</tr>
+<tr>
+<td>Создание учетной записи</td>
+<td>Да</td>
+<td>Переход в профиль</td>
+<td>Переход в профиль</td>
+</tr>
+<tr>
+<td>Вход через форму</td>
+<td>Да</td>
+<td>Уже выполнен</td>
+<td>Уже выполнен</td>
+</tr>
+<tr>
+<td>Заполнение своего профиля</td>
+<td>После входа</td>
+<td>Да</td>
+<td>Да</td>
+</tr>
+<tr>
+<td>Регистрация на открытую гонку</td>
+<td>После входа</td>
+<td>Да</td>
+<td>Да</td>
+</tr>
+<tr>
+<td>Изменение своей регистрации</td>
+<td>После входа</td>
+<td>Да</td>
+<td>Да</td>
+</tr>
+<tr>
+<td>Удаление своей регистрации</td>
+<td>После входа</td>
+<td>Если нет результата</td>
+<td>Если нет результата</td>
+</tr>
+<tr>
+<td>Добавление комментария</td>
+<td>После входа</td>
+<td>Да</td>
+<td>Да</td>
+</tr>
+<tr>
+<td>Управление гонками, заездами и результатами</td>
+<td>Нет</td>
+<td>Нет</td>
+<td>Да</td>
+</tr>
+<tr>
+<td>Доступ к Django-admin</td>
+<td>Нет</td>
+<td>Нет</td>
+<td>По правам Django</td>
+</tr>
+</tbody>
+</table>
+<p>После публикации результата в заявке нельзя заменить гонщика или перенести заявку на другую гонку. Я проверяю эти условия в <code>Registration.clean()</code>. В административной панели имя такого гонщика доступно только для чтения. Связь <code>Result.registration</code> с параметром <code>PROTECT</code> запрещает удаление заявки, пока есть хотя бы один результат. Заявку без результатов владелец может удалить самостоятельно.</p>
+<h2 id="_8">Маршруты</h2>
+<p>В таблице приведены пути относительно главной страницы. Обозначения в угловых скобках соответствуют целочисленным идентификаторам. Для форм GET открывает страницу, POST отправляет данные.</p>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Путь</th>
+<th>Кто может выполнить действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/</code></td>
+<td>Все. Поиск <code>q</code>, фильтр <code>status</code>, страница <code>page</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/races/&lt;pk&gt;/</code></td>
+<td>Все. Участники, заезды, результаты и отзывы</td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/accounts/signup/</code></td>
+<td>Гость создает аккаунт</td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/accounts/login/</code></td>
+<td>Вход по имени и паролю</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/accounts/logout/</code></td>
+<td>Выход из учетной записи</td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/profile/</code></td>
+<td>Пользователь заполняет или меняет свой профиль</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/my-registrations/</code></td>
+<td>Пользователь видит свои заявки</td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/races/&lt;race_id&gt;/register/</code></td>
+<td>Гонщик с профилем при открытой регистрации</td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/registrations/&lt;pk&gt;/edit/</code></td>
+<td>Владелец меняет заявку</td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/registrations/&lt;pk&gt;/delete/</code></td>
+<td>Владелец подтверждает удаление заявки без результатов</td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/races/&lt;race_id&gt;/comment/</code></td>
+<td>Любой вошедший пользователь</td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/staff/races/new/</code></td>
+<td>Организатор создает гонку</td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/staff/races/&lt;pk&gt;/edit/</code></td>
+<td>Организатор меняет параметры гонки</td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/staff/races/&lt;race_id&gt;/heats/new/</code></td>
+<td>Организатор добавляет заезд</td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/staff/races/&lt;race_id&gt;/heats/&lt;pk&gt;/edit/</code></td>
+<td>Организатор меняет заезд</td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/staff/heats/&lt;heat_id&gt;/results/new/</code></td>
+<td>Организатор публикует результат</td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/staff/heats/&lt;heat_id&gt;/results/&lt;pk&gt;/edit/</code></td>
+<td>Организатор уточняет результат</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/</code></td>
+<td>Сотрудник видит доступные ему модели</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/admin/logout/</code></td>
+<td>Выход из административной панели</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_9">Список гонок</h2>
+<p>Главная страница показывает гонки с названием, трассой и датой. Посетитель может искать по названию и трассе, а также выбрать открытые или закрытые регистрации. Функция <code>race_list</code> строит QuerySet с фильтрами и передает его в <code>Paginator</code>. На одной странице отображается до шести гонок.</p>
+<p>Ссылки следующей и предыдущей страниц сохраняют параметры поиска. Для этого представление копирует <code>request.GET</code>, удаляет из него старое значение <code>page</code> и кодирует оставшиеся параметры через <code>urlencode()</code>.</p>
+<div class="highlight"><pre><span></span><code>    <span class="n">query</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">GET</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"q"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()[:</span><span class="mi">120</span><span class="p">]</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">GET</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="n">races</span> <span class="o">=</span> <span class="n">Race</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">query</span><span class="p">:</span>
+        <span class="n">races</span> <span class="o">=</span> <span class="n">races</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">Q</span><span class="p">(</span><span class="n">title__icontains</span><span class="o">=</span><span class="n">query</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">place__icontains</span><span class="o">=</span><span class="n">query</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">status</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"open"</span><span class="p">,</span> <span class="s2">"closed"</span><span class="p">}:</span>
+        <span class="n">races</span> <span class="o">=</span> <span class="n">races</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">registration_open</span><span class="o">=</span><span class="n">status</span> <span class="o">==</span> <span class="s2">"open"</span><span class="p">)</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Paginator</span><span class="p">(</span><span class="n">races</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">get_page</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">GET</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"page"</span><span class="p">))</span>
+    <span class="n">params</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">GET</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">params</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"page"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>При поиске по слову «Кубок» и фильтре открытой регистрации в учебной базе нашлось десять гонок. На первой странице я получил шесть карточек, на второй четыре. Ссылка обратно сохранила оба условия.</p>
+<p><img alt="Список гонок" src="../img/race-list.jpg" /></p>
+<p>Рисунок 1. Главная страница со списком гонок.</p>
+<p><img alt="Поиск и фильтрация" src="../img/race-filter.jpg" /></p>
+<p>Рисунок 2. Поиск по гонкам с сохранением выбранного фильтра.</p>
+<h2 id="_10">Страница гонки</h2>
+<p>На странице <code>races/&lt;id&gt;/</code> видны описание гонки, участники, заезды, результаты и комментарии. Для каждого участника я вывожу ФИО, команду, автомобиль, сведения о гонщике, опыт в годах и класс. Для каждого заезда показываю место и время прохождения.</p>
+<p>Представление <code>race_detail</code> получает связанные данные через <code>select_related</code> и <code>prefetch_related</code>. Благодаря этому вывод связанных профилей и результатов не требует отдельного запроса для каждой строки таблицы.</p>
+<p><img alt="Страница гонки" src="../img/race-detail.jpg" /></p>
+<p>Рисунок 3. Участники, заезды и результаты выбранной гонки.</p>
+<h2 id="_11">Создание учетной записи и вход</h2>
+<p>Адрес <code>accounts/signup/</code> открывает форму нового пользователя. В ней вводятся имя пользователя, необязательная почта и пароль с повтором. Ошибки появляются рядом с полями. Адрес <code>accounts/login/</code> открывает стандартную форму аутентификации в общем оформлении сайта. Выход выполняется POST-запросом из панели навигации. Обработчик <code>logout_view</code> защищен декоратором <code>require_POST</code> и также подключен к адресу выхода из административной панели. GET-запрос не завершает сессию.</p>
+<p><img alt="Создание пользователя" src="../img/signup.jpg" /></p>
+<p>Рисунок 4. Форма регистрации пользователя.</p>
+<p><img alt="Вход" src="../img/login.jpg" /></p>
+<p>Рисунок 5. Форма входа.</p>
+<h2 id="_12">Профиль гонщика</h2>
+<p>Страница <code>profile/</code> содержит ФИО, команду, описание автомобиля, сведения об участнике, опыт в годах и класс. При первом сохранении создается <code>DriverProfile</code>. Повторное сохранение изменяет существующий профиль текущего пользователя.</p>
+<p><img alt="Профиль" src="../img/profile.jpg" /></p>
+<p>Рисунок 6. Данные гонщика.</p>
+<h2 id="_13">Регистрация на гонку</h2>
+<p>Кнопка регистрации на странице гонки открывает форму стартового номера, команды и автомобиля. При отсутствии профиля сайт сначала предлагает заполнить его. Повторная регистрация перенаправляет к уже существующей записи. На закрытую гонку новая запись не создается.</p>
+<p>Форма <code>RegistrationForm</code> проверяет занятость номера. При сохранении используется <code>transaction.atomic()</code>. Если два пользователя одновременно выбирают один номер, уникальное ограничение PostgreSQL пропускает только одну запись. Второй пользователь получает сообщение об ошибке.</p>
+<p><img alt="Регистрация на гонку" src="../img/registration-create.jpg" /></p>
+<p>Рисунок 7. Создание регистрации на выбранную гонку.</p>
+<p>Страница <code>my-registrations/</code> содержит записи только текущего пользователя. Из нее можно открыть гонку, изменить свою запись или перейти к подтверждению удаления.</p>
+<p><img alt="Мои регистрации" src="../img/my-registrations.jpg" /></p>
+<p>Рисунок 8. Личный список регистраций.</p>
+<p><img alt="Изменение регистрации" src="../img/registration-edit.jpg" /></p>
+<p>Рисунок 9. Редактирование своей регистрации.</p>
+<p>При изменении заявки я ограничиваю поиск текущим пользователем. Для чужого идентификатора Django возвращает 404 до показа формы.</p>
+<div class="highlight"><pre><span></span><code>    <span class="n">registration</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span>
+        <span class="n">Registration</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s2">"race"</span><span class="p">,</span> <span class="s2">"driver"</span><span class="p">),</span>
+        <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span>
+        <span class="n">driver__user</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">form</span> <span class="o">=</span> <span class="n">RegistrationForm</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">POST</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">,</span> <span class="n">instance</span><span class="o">=</span><span class="n">registration</span><span class="p">)</span>
+</code></pre></div>
+<p>Страница удаления показывает подтверждение. Переход по ссылке методом GET не удаляет данные. Удаление происходит после отправки формы методом POST.</p>
+<p><img alt="Удаление регистрации" src="../img/registration-delete.jpg" /></p>
+<p>Рисунок 10. Подтверждение удаления регистрации.</p>
+<h2 id="_14">Комментарии</h2>
+<p>Форма добавления комментария требует входа. Если посетитель нажимает ссылку без авторизации, сайт направляет его на страницу входа. Форма запрашивает дату заезда, тип обращения, рейтинг и текст. Тип выбирается из трех значений. Можно задать вопрос о сотрудничестве, вопрос о гонках или выбрать другое обращение.</p>
+<p>Представление <code>comment_create</code> само связывает комментарий с выбранной гонкой и текущим пользователем. После сохранения комментарий появляется на странице гонки с именем автора. Дата проверяется по дате гонки, рейтинг допускает значения от 1 до 10.</p>
+<p><img alt="Добавление комментария" src="../img/comment-create.jpg" /></p>
+<p>Рисунок 11. Форма комментария.</p>
+<p><img alt="Опубликованный комментарий" src="../img/comment-published.jpg" /></p>
+<p>Рисунок 12. Комментарий с автором, типом, датой заезда и рейтингом на странице гонки.</p>
+<h2 id="_15">Управление через клиентский интерфейс</h2>
+<p>Организатор видит дополнительные действия непосредственно на сайте. В форме гонки он задает название, трассу, дату, описание и доступность регистрации. Для создания и изменения используется представление <code>race_edit</code>. Если идентификатор передан, загружается существующая гонка.</p>
+<p><img alt="Параметры гонки" src="../img/staff-race.jpg" /></p>
+<p>Рисунок 13. Форма организатора для гонки.</p>
+<p>Форма заезда содержит название и время начала. Представление <code>heat_edit</code> привязывает его к выбранной гонке. Проверка модели запрещает время заезда в другой день.</p>
+<p><img alt="Параметры заезда" src="../img/staff-heat.jpg" /></p>
+<p>Рисунок 14. Форма заезда.</p>
+<p>В форме результата организатор выбирает участника, указывает место и время прохождения. Можно добавить примечание. В <code>ResultForm</code> я ограничиваю список регистрациями выбранной гонки. Время храню как длительность в <code>DurationField</code>. Например, <code>00:02:15.450</code> означает 2 минуты и 15.45 секунды.</p>
+<p><img alt="Результат заезда" src="../img/staff-result.jpg" /></p>
+<p>Рисунок 15. Ввод результата через клиентскую часть.</p>
+<h2 id="django-admin">Django-admin</h2>
+<p>Все модели зарегистрированы в административной панели. В <code>admin_templates/admin/base_site.html</code> выход реализован POST-формой с CSRF-токеном. Для гонок, профилей, регистраций и комментариев настроены столбцы списка, фильтры или поиск. Администратор может создать заезд и записать его результаты через <code>admin/</code>. Проверки модели действуют и при работе через административные формы.</p>
+<p><img alt="Результат в административной панели" src="../img/admin-result.jpg" /></p>
+<p>Рисунок 16. Работа с результатом через Django-admin.</p>
+<h2 id="jinja2">Шаблоны Jinja2</h2>
+<p>Настройка <code>TEMPLATES</code> первым подключает <code>django.template.backends.jinja2.Jinja2</code>. Функция <code>environment</code> добавляет в окружение <code>url</code>, <code>static</code> и <code>get_messages</code>, а также фильтр <code>localtime</code>. Фильтр переводит время заезда и комментария в часовой пояс проекта, Europe/Moscow. Шаблоны используют <code>url(...)</code> для построения адресов, поэтому маршруты не приходится повторять вручную.</p>
+<p>Общий шаблон задает навигацию и область содержимого. <code>race_list.html</code>, <code>race_detail.html</code> и <code>my_registrations.html</code> выводят свои данные. <code>form.html</code> используется для нескольких форм с разными заголовками и кнопками. Такой подход сохраняет одинаковое оформление ошибок и полей.</p>
+<p>CSRF-токен передается внутри POST-форм. Пользовательский текст экранируется при выводе в HTML. Условие видимости кнопки в шаблоне дополняет проверку доступа в представлении.</p>
+<p>В шаблоне <code>race_detail.html</code> я оставил действия организатора в отдельном блоке. Этот фрагмент показывает, как из идентификатора гонки получается адрес создания заезда.</p>
+<div class="highlight"><pre><span></span><code><span class="x">  </span><span class="cp">{%</span> <span class="k">if</span> <span class="nv">request.user.is_staff</span> <span class="cp">%}</span>
+<span class="x">    &lt;a class="button secondary" href="</span><span class="cp">{{</span> <span class="nv">url</span><span class="o">(</span><span class="s1">'race_edit'</span><span class="o">,</span> <span class="nv">args</span><span class="o">=[</span><span class="nv">race.pk</span><span class="o">])</span> <span class="cp">}}</span><span class="x">"&gt;Изменить гонку&lt;/a&gt;</span>
+<span class="x">    &lt;a class="button secondary" href="</span><span class="cp">{{</span> <span class="nv">url</span><span class="o">(</span><span class="s1">'heat_create'</span><span class="o">,</span> <span class="nv">args</span><span class="o">=[</span><span class="nv">race.pk</span><span class="o">])</span> <span class="cp">}}</span><span class="x">"&gt;Добавить заезд&lt;/a&gt;</span>
+<span class="x">  </span><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+</code></pre></div>
+<p>Если пользователь сам введет эту ссылку в адресную строку, его права еще раз проверит <code>staff_required</code>. В таблицу заездов передается <code>{{ result.start_number }}</code>. В форме администратора это поле доступно только для чтения.</p>
+<h2 id="_16">Соответствие варианту</h2>
+<table>
+<thead>
+<tr>
+<th>Требование</th>
+<th>Реализация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ФИО, команда, автомобиль, описание, опыт и класс участника</td>
+<td><code>DriverProfile</code>, форма профиля, таблица участников</td>
+</tr>
+<tr>
+<td>Регистрация новых пользователей</td>
+<td><code>SignupForm</code>, <code>signup</code>, форма создания аккаунта</td>
+</tr>
+<tr>
+<td>Просмотр автогонок</td>
+<td>Главная страница и <code>race_detail</code></td>
+</tr>
+<tr>
+<td>Регистрация гонщиков</td>
+<td><code>RegistrationForm</code> и <code>registration_create</code></td>
+</tr>
+<tr>
+<td>Изменение и удаление своих регистраций</td>
+<td><code>registration_edit</code>, <code>registration_delete</code>, проверка владельца</td>
+</tr>
+<tr>
+<td>Отзывы зарегистрированных пользователей</td>
+<td><code>Comment</code>, <code>CommentForm</code>, <code>comment_create</code></td>
+</tr>
+<tr>
+<td>Дата, текст, тип, рейтинг и автор комментария</td>
+<td>Поля модели <code>Comment</code> и проверка формы</td>
+</tr>
+<tr>
+<td>Время заезда и результат через Django-admin</td>
+<td><code>HeatAdmin</code> и <code>ResultAdmin</code></td>
+</tr>
+<tr>
+<td>Таблица всех заездов и результатов гонки</td>
+<td><code>race_detail.html</code></td>
+</tr>
+<tr>
+<td>Стилизация интерфейса</td>
+<td>Собственный CSS</td>
+</tr>
+<tr>
+<td>Пагинация, фильтрация и поиск</td>
+<td><code>race_list</code>, <code>Paginator</code>, параметры <code>q</code>, <code>status</code>, <code>page</code></td>
+</tr>
+<tr>
+<td>Дополнительные права администратора на сайте</td>
+<td><code>staff_required</code> и формы гонки, заезда, результата</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_17">Сценарий демонстрации</h2>
+<p>Сначала открывается список гонок без входа. На нем можно показать поиск, фильтр и переход между страницами. Затем открывается гонка с участниками и опубликованными результатами.</p>
+<p>После создания пользователя заполняется профиль гонщика. Пользователь записывается на открытую гонку, изменяет стартовый номер и добавляет комментарий. В личном списке он удаляет регистрацию без результата. Попытка открыть чужую регистрацию показывает, что сервер проверяет владельца.</p>
+<p>В отдельном окне выполняется вход организатором. Он создает заезд и записывает результат через клиентский интерфейс. Затем тот же результат открывается в Django-admin. Обновление страницы гонки показывает сохраненные сведения.</p>
+<h2 id="_18">Проверка работы</h2>
+<p>17 декабря 2026 года на Python 3.10.19, Django 3.2.25 и PostgreSQL 17.11 прошли все тесты проекта. В основной набор вошла 61 проверка. Еще 9 тестов я запустил отдельно. Проверил регистрацию, права доступа, фильтры, переход между страницами, комментарии, формы организатора, защиту CSRF и экранирование текста.</p>
+<p>После замены номера 11 на 77 в заявке оба завершенных заезда сохранили номер 11. При попытке сменить гонщика у заявки с результатами оба результата остались у прежнего участника. Комментарий с датой другого дня не сохранился. При повторном заполнении базы уже занятый номер и заявка другого гонщика остались без изменений.</p>
+<p>Django <code>check</code> завершился без замечаний. Миграции применены, <code>makemigrations --check --dry-run</code> не обнаружил расхождений. Ruff и Black завершились успешно.</p>
+<p>Для проверки моделей и запросов я использовал PostgreSQL. Чтобы показать сайт на исходных демонстрационных данных, сделал 16 снимков в Chromium на отдельной базе SQLite.</p>
+<h2 id="_19">Вывод</h2>
+<p>На сайте я могу записаться на открытую гонку и проверить свою заявку. Организатор публикует результаты через сайт или административную панель. При проверке я изменил номер заявки и убедился, что на табло остался номер участника на момент старта.</p>
+<h2 id="_20">Источники</h2>
+<p>Условия взяты со <a href="https://rendex85.github.io/ITMO_ICT_WebDevelopment_Docs/lab2/assignment/">страницы задания ЛР2</a>. Правило выбора варианта проверено по <a href="https://github.com/TonikX/ITMO_ICT_WebDevelopment_2026-2027/blob/main/README.md">README репозитория курса</a>. Условия сверены 16 декабря 2026 года.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
